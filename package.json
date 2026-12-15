@@ -1,0 +1,23 @@
+{
+  "name": "arisan-stellar",
+  "version": "1.0.0",
+  "description": "Arisan Stellar \u2014 Indonesia's rotating savings circle, transparent on Stellar testnet. Built for Stellar Hacks: Full Orbit.",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "stellar",
+    "arisan",
+    "rotating-savings",
+    "testnet",
+    "stellar-hacks"
+  ],
+  "author": "Andi odang",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "type": "module"
+}

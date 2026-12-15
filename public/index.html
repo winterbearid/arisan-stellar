@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arisan Stellar — Rotating Savings on Stellar</title>
+<style>body{font-family:system-ui;margin:0;background:#0b1026;color:#eef}main{max-width:900px;margin:auto;padding:32px}h1{font-size:42px}.card{background:#171d3d;border-radius:16px;padding:20px;margin:16px 0}button{background:#7c5cff;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin-right:8px}code{word-break:break-all;color:#b9c6ff}a{color:#8fd3ff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.member{background:#101633;padding:14px;border-radius:12px}</style></head>
+<body><main><h1>🌀 Arisan Stellar</h1><p>Indonesia's rotating savings circle (<em>arisan</em>), made transparent on Stellar. Every contribution and payout is a real testnet transaction anyone can verify.</p>
+<div class="card"><h2>Pool</h2><div id="pool">Loading…</div><p><button onclick="act('/api/contribute')">💸 All members contribute 10 XLM</button><button onclick="act('/api/payout')">🎉 Pay this round's recipient</button></p><div id="msg"></div></div>
+<div class="card"><h2>Members</h2><div class="grid" id="members"></div></div>
+<div class="card"><h2>On-chain history</h2><div id="history"></div></div></main>
+<script>
+const exp=h=>`https://stellar.expert/explorer/testnet/tx/${h}`;
+async function load(){const s=await(await fetch('/api/state')).json();
+document.getElementById('pool').innerHTML=`Round <b>${s.round}</b> · Next recipient <b>${s.nextRecipient}</b> · Pool balance <b>${s.poolBalance} XLM</b><br><code>${s.pool}</code>`;
+document.getElementById('members').innerHTML=s.members.map(m=>`<div class="member"><b>${m.name}</b><br>${m.balance} XLM<br><code>${m.publicKey.slice(0,10)}…</code></div>`).join('');
+const rows=[...s.contributions.map(c=>`Round ${c.round}: ${c.member} contributed ${c.amount} XLM — <a target="_blank" href="${exp(c.hash)}">tx</a>`),...s.payouts.map(p=>`Round ${p.round}: 🎉 ${p.recipient} received ${p.amount} XLM — <a target="_blank" href="${exp(p.hash)}">tx</a>`)];
+document.getElementById('history').innerHTML=rows.length?rows.join('<br>'):'No transactions yet — press contribute.';}
+async function act(u){document.getElementById('msg').textContent='Submitting to Stellar testnet…';const r=await(await fetch(u,{method:'POST'})).json();document.getElementById('msg').textContent=r.error?('Error: '+r.error):'Done ✓';load();}
+load();
+</script></body></html>
